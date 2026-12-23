@@ -3380,6 +3380,16 @@ require("lazy").setup({
       "zbirenbaum/copilot.lua", -- provides `:Copilot auth`
     },
     cmd = { "CodeCompanion", "CodeCompanionActions", "CodeCompanionChat", "CodeCompanionCmd" },
+    init = function()
+      -- Return to normal mode after sending, so the diff keys are not typed into the code
+      vim.api.nvim_create_autocmd("User", {
+        pattern = "CodeCompanionInlineStarted",
+        group = vim.api.nvim_create_augroup("codecompanion_normal_mode", { clear = true }),
+        callback = function()
+          vim.cmd.stopinsert()
+        end,
+      })
+    end,
     opts = {
       display = {
         input = {
